@@ -1,0 +1,5 @@
+$ uv run pytest -q
+.....................                                                    [100%]
+21 passed in 3.99s
+
+exit_code=0
