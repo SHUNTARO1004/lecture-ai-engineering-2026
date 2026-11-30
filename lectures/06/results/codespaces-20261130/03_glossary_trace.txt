@@ -1,0 +1,20 @@
+$ uv run python -m app.mcp_agent --trace 'AIE2026の講座の宿題にある「3レベル」とは何ですか？'
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[model] gemini-3.5-flash-lite
+[tools] MCP サーバー（app/mcp_servers.json）
+AIE2026の宿題における「3レベル」とは、宿題の難易度や内容の構成を示す以下の3つの段階のことです。
+
+1. **基礎**：講義内容の確認（知識の定着を目的とした問題）
+2. **実装**：自分でコードを書く（実際に手を動かして実装する課題）
+3. **発展**：調査や試行（さらに深く調べたり、発展的な内容に挑戦する課題）
+
+原則として、これら3つのうち**どれか1つ**に取り組めば、その回の宿題は完了となります。自分の現在の理解度や目的に合わせて選んで取り組んでみてください。
+
+関連する回：第1回
+
+--- trace ---
+[tool call]   glossary_search_glossary({'query': '3レベル'})
+[tool return] glossary_search_glossary -> [{"term": "宿題の3レベル", "lecture": 1, "definition": "AIE2026の宿題の構成。「基礎（講義内容の確認）」「実装（自分でコードを書く）」「発展（調査や試行）」の3段階があり、どれか1つに取り組…
+[usage] 入力 715 tokens / 出力 174 tokens / モデル応答 2 回
+
+exit_code=0

@@ -1,0 +1,5 @@
+$ git status --short
+ M app/mcp_server.py
+?? lectures/06/results/
+
+exit_code=0
