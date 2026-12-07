@@ -86,4 +86,9 @@
 
 ## 片付け
 
-基礎の動作確認後に削除予定。
+削除済み。
+
+```text
+Apply complete! Resources: 0 added, 0 changed, 36 destroyed.
+バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。
+```
