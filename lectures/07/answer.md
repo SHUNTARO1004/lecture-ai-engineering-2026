@@ -26,11 +26,19 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
-- 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+- どこまで進んだか：基礎の途中。以下は教材のコードを読んで確認した内容。AWS での動作確認は未実施。
+- 公開範囲：CloudFront の URL を開くと、誰でもログイン画面を表示できる。画面ファイルを保存する S3 は一般公開せず、CloudFront に読み取りを許可している。利用者は管理者が登録し、画面からは新規登録できない。`POST /chat` では API Gateway が Cognito のトークンを検証する。ログイン前のリクエストに対する 401 は、デプロイ後に確認する。
+
+| 役割 | 教材の Terraform 定義 |
+|---|---|
+| 画面の保存・配信 | `aws_s3_bucket.website` に画面を置き、`aws_cloudfront_distribution.website` から配信する。 |
+| ログイン | `aws_cognito_user_pool.chatbot` で利用者を管理し、`aws_cognito_user.allowed` で招待対象を登録する。 |
+| 質問の受付 | `aws_api_gateway_method.chat_post` が `aws_api_gateway_authorizer.cognito` による認証を要求する。 |
+| 回答の生成 | `aws_lambda_function.chat` が質問と会話履歴を Bedrock に送り、回答を返す。モデルは Lambda の環境変数 `MODEL_ID` で指定する。 |
+| ログ | `aws_cloudwatch_log_group.chat_lambda` にモデル名、Bedrock の応答、Lambda の実行時間が記録される設定。 |
+
+- 月額試算の前提：100 人が 1 日 10 回、月 20 日使うと月 20,000 回。Nova Lite v1 の参考単価を 100 万トークンあたり入力 0.06 USD、出力 0.24 USD とすると、1 回あたりの平均入力を I、平均出力を O として、推論費は月 `20,000 × (I × 0.06 + O × 0.24) / 1,000,000` USD。例えば入力 200・出力 100 と仮定すれば月 0.72 USD。これは仮の計算例で、実測後にログの `usage` の値で計算し直す。会話履歴も入力に含む。無料枠は差し引かず、配信・API・Lambda・ログ等の料金は別途かかる。[AWS の単価説明](https://aws.amazon.com/blogs/machine-learning/customizing-text-content-moderation-with-amazon-nova/) ／ [Bedrock 料金表](https://aws.amazon.com/bedrock/pricing/)
+- AI の利用範囲：Codex が Terraform と Lambda のコードを読み、構成と試算を整理した。本人による AWS 上の確認結果は未記入。
 
 ### 実装 の記録
 
