@@ -63,9 +63,27 @@
 
 </details>
 
-## 宿題（基礎・途中）
+
+- 質問「日本の首都を都市名だけで答えてください。」への回答は「東京（とうきょう）です。」。
+
+<details><summary>実行ログ（UTC、ログストリーム名省略）</summary>
+
+```text
+2026-12-07T06:26:29.715000+00:00 Using model: us.amazon.nova-lite-v1:0
+2026-12-07T06:26:30.372000+00:00 Bedrock response: {"output": {"message": {"content": [{"text": "東京（とうきょう）です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 11, "outputTokens": 10, "totalTokens": 21, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-07T06:26:30.376000+00:00 REPORT RequestId: 52bd0e67-a2b4-4a28-83de-7c5dd151b740	Duration: 2420.03 ms	Billed Duration: 2757 ms	Memory Size: 128 MB	Max Memory Used: 90 MB	Init Duration: 336.14 ms
+```
+
+</details>
+
+## 宿題（基礎）
 
 - 公開範囲：ログイン画面は誰でも開ける。チャットは招待された利用者のみ。自己登録は無効。
 - 構成：CloudFront が S3 の画面を配信する。API Gateway が Cognito のトークンを確認し、Lambda が Bedrock を呼ぶ。実行ログは CloudWatch Logs に残る。
-- 推論費の仮試算：月2万回、1回あたり入力200・出力100トークンなら、Nova Lite は月0.72 USD。入力・出力とも仮定値。単価は100万トークンあたり入力0.06 USD、出力0.24 USD。[AWSの単価説明](https://aws.amazon.com/blogs/machine-learning/customizing-text-content-moderation-with-amazon-nova/)
-- AI利用：AWS の本人認証は自分で行った。コマンド操作、構成の確認、試算には Codex を使用。
+- 動作：12月7日 15:26（日本時間）。Nova Lite の入力は11、出力は10トークン。Lambda の実行時間は2420.03 ms。
+- 推論費：今回と同じ長さの質問と回答を月2万回（100人 × 10回 × 20日）とすると、2万 ×（11 × 0.06 ＋ 10 × 0.24）÷ 100万 ＝ 月0.0612 USD。単価は100万トークンあたり。無料枠適用前、推論分のみ。[AWSの単価説明](https://aws.amazon.com/blogs/machine-learning/customizing-text-content-moderation-with-amazon-nova/)
+- AI利用：AWSとチャットの初回ログインは本人が実施。デプロイ、質問送信、ログ確認、試算は Codex を使用。
+
+## 片付け
+
+基礎の動作確認後に削除予定。
